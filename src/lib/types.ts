@@ -22,6 +22,12 @@ export interface PhoneNumber {
   operator: MobileOperator;
 }
 
+export interface Filters {
+  search: string;
+  countryCode: string;
+  operatorId: string;
+}
+
 export interface Settings {
   maxRetries: number;
   texts: string[];
@@ -36,26 +42,26 @@ export type StopReason = 'budget' | 'user';
 export type LogEntry =
   | { kind: 'start'; time: number; settings: Settings; recipients: number }
   | {
-      kind: 'sent';
-      time: number;
-      phone: PhoneNumber;
-      text: string;
-      priceCents: number;
-    }
+    kind: 'sent';
+    time: number;
+    phone: PhoneNumber;
+    text: string;
+    priceCents: number;
+  }
   | {
-      kind: 'failed';
-      time: number;
-      phone: PhoneNumber;
-      reason: SendErrorReason;
-      attempt: number;
-      maxAttempts: number;
-    }
+    kind: 'failed';
+    time: number;
+    phone: PhoneNumber;
+    reason: SendErrorReason;
+    attempt: number;
+    maxAttempts: number;
+  }
   | { kind: 'stopped'; time: number; reason: StopReason }
   | {
-      kind: 'finished';
-      time: number;
-      sent: number;
-      failed: number;
-      retries: number;
-      spentCents: number;
-    };
+    kind: 'finished';
+    time: number;
+    sent: number;
+    failed: number;
+    retries: number;
+    spentCents: number;
+  };
