@@ -118,7 +118,7 @@
     <p class:text-error={overBudget}>
       Estimated cost: <span class="font-medium">{formatPrice(estimatedCents)}</span>
       {#if overBudget}
-        — exceeds budget
+        - exceeds budget
       {/if}
     </p>
   </div>

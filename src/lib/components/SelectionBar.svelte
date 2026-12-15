@@ -2,12 +2,15 @@
   interface Props {
     selectedCount: number;
     canSelectAll: boolean;
+    running: boolean;
     onSelectAll: () => void;
     onClear: () => void;
     onStart: () => void;
+    onStop: () => void;
   }
 
-  let { selectedCount, canSelectAll, onSelectAll, onClear, onStart }: Props = $props();
+  let { selectedCount, canSelectAll, running, onSelectAll, onClear, onStart, onStop }: Props =
+    $props();
 </script>
 
 <div class="flex flex-wrap items-center gap-2 px-4 py-3 text-sm whitespace-nowrap">
@@ -26,11 +29,20 @@
     Clear selection
   </button>
   <span class="ml-2 text-muted">Selected: {selectedCount}</span>
-  <button
-    onclick={onStart}
-    disabled={selectedCount === 0}
-    class="btn-primary ml-auto"
-  >
-    Start
-  </button>
+  {#if running}
+    <button
+      onclick={onStop}
+      class="btn-secondary ml-auto"
+    >
+      Stop
+    </button>
+  {:else}
+    <button
+      onclick={onStart}
+      disabled={selectedCount === 0}
+      class="btn-primary ml-auto"
+    >
+      Start
+    </button>
+  {/if}
 </div>

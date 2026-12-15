@@ -1,6 +1,7 @@
 import { SvelteSet } from 'svelte/reactivity';
 import { mockPhones } from '../data/generate';
-import type { Filters, Settings } from '../types';
+import { runCampaign } from '../sender/runCampaign';
+import type { Filters, LogEntry, Settings } from '../types';
 import { filterPhones } from '../utils/filterPhones';
 
 export class CampaignState {
@@ -16,7 +17,9 @@ export class CampaignState {
   );
 
   settingsOpen = $state(false);
-  settings = $state<Settings | null>(null);
+  running = $state(false);
+  log = $state<LogEntry[]>([]);
+  controller: AbortController | null = null;
 
   selectAllFound = () => {
     for (const phone of this.filteredPhones) {
@@ -36,8 +39,27 @@ export class CampaignState {
     this.settingsOpen = false;
   };
 
-  start = (settings: Settings) => {
-    this.settings = settings;
+  start = async (settings: Settings) => {
     this.settingsOpen = false;
+    this.running = true;
+    this.controller = new AbortController();
+
+    await runCampaign(
+      this.selectedPhones,
+      settings,
+      (entry) => this.log.push(entry),
+      this.controller.signal,
+    );
+
+    this.running = false;
+    this.controller = null;
+  };
+
+  stop = () => {
+    this.controller?.abort();
+  };
+
+  clearLog = () => {
+    this.log = [];
   };
 }

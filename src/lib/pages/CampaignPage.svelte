@@ -1,4 +1,5 @@
 <script lang="ts">
+  import CampaignLog from '../components/CampaignLog.svelte';
   import PhoneFilters from '../components/PhoneFilters.svelte';
   import PhoneTable from '../components/PhoneTable.svelte';
   import SelectionBar from '../components/SelectionBar.svelte';
@@ -29,13 +30,16 @@
     <SelectionBar
       selectedCount={campaign.selectedIds.size}
       canSelectAll={campaign.filteredPhones.length > 0}
+      running={campaign.running}
       onSelectAll={campaign.selectAllFound}
       onClear={campaign.clearSelection}
       onStart={campaign.openSettings}
+      onStop={campaign.stop}
     />
-    <div class="h-20 overflow-y-auto border-t border-line px-4 py-2 text-sm text-muted">
-      Log
-    </div>
+    <CampaignLog
+      entries={campaign.log}
+      onClear={campaign.clearLog}
+    />
   </footer>
 </div>
 
