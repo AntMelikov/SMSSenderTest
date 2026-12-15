@@ -25,7 +25,7 @@
   >
     Clear selection
   </button>
-  <span class="ml-2 text-gray-500">Selected: {selectedCount}</span>
+  <span class="ml-2 text-muted">Selected: {selectedCount}</span>
   <button
     onclick={onStart}
     disabled={selectedCount === 0}

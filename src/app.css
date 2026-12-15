@@ -1,16 +1,24 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/forms';
 
+@theme {
+  --color-primary: var(--color-blue-600);
+  --color-primary-hover: var(--color-blue-700);
+  --color-error: var(--color-red-600);
+  --color-muted: var(--color-gray-500);
+  --color-line: var(--color-gray-300);
+}
+
 @layer components {
   .field {
-    @apply border-gray-300 rounded;
+    @apply border-line rounded focus:border-primary focus:ring-primary aria-invalid:border-error aria-invalid:text-error aria-invalid:ring-1 aria-invalid:ring-error aria-invalid:focus:border-error aria-invalid:focus:ring-error;
   }
 
   .btn-primary {
-    @apply rounded-md bg-blue-600 px-4 py-2 font-medium text-white shadow-xs hover:bg-blue-700 disabled:opacity-50 disabled:hover:bg-blue-600;
+    @apply rounded-md bg-primary px-4 py-2 font-medium text-white shadow-xs hover:bg-primary-hover disabled:opacity-50 disabled:hover:bg-primary;
   }
 
   .btn-secondary {
-    @apply rounded-md border border-gray-300 bg-white px-3 py-1.5 font-medium text-gray-700 shadow-xs hover:bg-gray-50 disabled:opacity-50 disabled:hover:bg-white;
+    @apply rounded-md border border-line bg-white px-3 py-1.5 font-medium shadow-xs hover:bg-gray-50 disabled:opacity-50 disabled:hover:bg-white;
   }
 }

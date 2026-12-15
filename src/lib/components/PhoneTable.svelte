@@ -16,7 +16,7 @@
 
 <table class="w-full text-sm whitespace-nowrap">
   <thead class="sticky top-0 bg-white">
-    <tr class="border-b border-gray-200 text-left text-gray-500 *:px-3 *:py-2 *:font-medium">
+    <tr class="border-b border-line text-left text-muted *:px-3 *:py-2 *:font-medium">
       <th></th>
       <th>Number</th>
       <th>Country</th>
@@ -29,13 +29,13 @@
     {#each phones as phone (phone.id)}
       <tr
         onclick={() => toggle(phone.id)}
-        class="border-b border-gray-200 *:px-3 *:py-2"
+        class="border-b border-line *:px-3 *:py-2"
       >
         <td>
           <input
             type="checkbox"
             checked={selectedIds.has(phone.id)}
-            class="rounded border-gray-300 text-blue-600"
+            class="rounded border-line text-primary focus:ring-primary"
           />
         </td>
         <td>{phone.number}</td>
