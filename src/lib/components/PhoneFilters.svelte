@@ -6,7 +6,7 @@
   let { filters = $bindable() }: { filters: Filters } = $props();
   let availableOperators = $derived(
     filters.countryCode
-      ? operators.filter((o) => o.country.code === filters.countryCode)
+      ? operators.filter((operator) => operator.country.code === filters.countryCode)
       : operators,
   );
 </script>
@@ -16,13 +16,13 @@
     bind:value={filters.search}
     type="tel"
     placeholder="Search by number"
-    class="border border-gray-300 rounded px-3 py-2"
+    class="field"
   />
 
   <select
     bind:value={filters.countryCode}
     onchange={() => (filters.operatorId = '')}
-    class="border border-gray-300 rounded px-3 py-2"
+    class="field"
   >
     <option value="">All countries</option>
     {#each countries as country (country.code)}
@@ -30,10 +30,14 @@
     {/each}
   </select>
 
-  <select bind:value={filters.operatorId} class="border border-gray-300 rounded px-3 py-2">
+  <select
+    bind:value={filters.operatorId}
+    class="field"
+  >
     <option value="">All operators</option>
     {#each availableOperators as operator (operator.id)}
-      <option value={operator.id}>{operator.name} ({operator.country.code})</option>
+      {@const operatorLabel = `${operator.name} (${operator.country.code})`}
+      <option value={operator.id}>{operatorLabel}</option>
     {/each}
   </select>
 </div>
