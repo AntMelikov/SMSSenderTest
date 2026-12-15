@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { Filters } from '../types';
-  import { countries } from '../data/countries';
-  import { operators } from '../data/operators';
+  import type { Filters } from '../../types';
+  import { countries } from '../../data/countries';
+  import { operators } from '../../data/operators';
 
   let { filters = $bindable() }: { filters: Filters } = $props();
   let availableOperators = $derived(

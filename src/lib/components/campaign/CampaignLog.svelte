@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { LogEntry } from '../types';
-  import { formatLogEntry } from '../utils/formatLog';
-  import TrashIcon from './icons/TrashIcon.svelte';
+  import type { LogEntry } from '../../types';
+  import { formatLogEntry } from '../../utils/formatLog';
+  import TrashIcon from '../ui/icons/TrashIcon.svelte';
 
   interface Props {
     entries: LogEntry[];

@@ -1,9 +1,9 @@
 <script lang="ts">
-  import CampaignLog from '../components/CampaignLog.svelte';
-  import PhoneFilters from '../components/PhoneFilters.svelte';
-  import PhoneTable from '../components/PhoneTable.svelte';
-  import SelectionBar from '../components/SelectionBar.svelte';
-  import SettingsModal from '../components/SettingsModal.svelte';
+  import CampaignLog from '../components/campaign/CampaignLog.svelte';
+  import PhoneFilters from '../components/campaign/PhoneFilters.svelte';
+  import PhoneTable from '../components/campaign/PhoneTable.svelte';
+  import SelectionBar from '../components/campaign/SelectionBar.svelte';
+  import SettingsModal from '../components/campaign/SettingsModal.svelte';
   import { CampaignState } from '../state/campaign.svelte';
 
   const campaign = new CampaignState();

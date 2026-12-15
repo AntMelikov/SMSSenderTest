@@ -1,10 +1,10 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { DEFAULT_BUDGET_EUR, DEFAULT_MAX_RETRIES, MAX_RETRIES_LIMIT } from '../config';
-  import type { PhoneNumber, Settings } from '../types';
-  import { formatPrice } from '../utils/format';
-  import NumberField from './NumberField.svelte';
-  import { estimateCost, fitsSmsLimit, parseTexts, smsLimit } from '../utils/settings';
+  import { DEFAULT_BUDGET_EUR, DEFAULT_MAX_RETRIES, MAX_RETRIES_LIMIT } from '../../config';
+  import type { PhoneNumber, Settings } from '../../types';
+  import { formatPrice } from '../../utils/format';
+  import NumberField from '../ui/NumberField.svelte';
+  import { estimateCost, fitsSmsLimit, parseTexts, smsLimit } from '../../utils/settings';
 
   interface Props {
     phones: PhoneNumber[];

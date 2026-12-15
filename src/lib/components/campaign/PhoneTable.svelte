@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { SvelteSet } from 'svelte/reactivity';
-  import type { PhoneNumber } from '../types';
-  import { formatPrice } from '../utils/format';
+  import type { PhoneNumber } from '../../types';
+  import { formatPrice } from '../../utils/format';
 
   let { phones, selectedIds }: { phones: PhoneNumber[]; selectedIds: SvelteSet<number> } = $props();
 
