@@ -5,4 +5,4 @@ export const SMS_LIMIT_LATIN = 160;
 export const SMS_LIMIT_UNICODE = 70;
 export const SEND_DELAY_MIN_MS = 200;
 export const SEND_DELAY_MAX_MS = 800;
-export const FAILURE_RATE = 0.2;
+export const FAILURE_RATE = 0.3;

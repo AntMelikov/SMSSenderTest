@@ -44,15 +44,17 @@ export class CampaignState {
     this.running = true;
     this.controller = new AbortController();
 
-    await runCampaign(
-      this.selectedPhones,
-      settings,
-      (entry) => this.log.push(entry),
-      this.controller.signal,
-    );
-
-    this.running = false;
-    this.controller = null;
+    try {
+      await runCampaign(
+        this.selectedPhones,
+        settings,
+        (entry) => this.log.push(entry),
+        this.controller.signal,
+      );
+    } finally {
+      this.running = false;
+      this.controller = null;
+    }
   };
 
   stop = () => {

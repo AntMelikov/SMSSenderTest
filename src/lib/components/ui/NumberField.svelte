@@ -4,14 +4,17 @@
     value: number;
     min?: number;
     max?: number;
-    step?: number | 'any';
+    step?: 'any';
     maxError?: string;
   }
 
   let { label, value = $bindable(), min, max, step, maxError }: Props = $props();
 
+  let allowDecimals = $derived(step === 'any');
+
   let error = $derived.by(() => {
     if (value == null) return 'Required';
+    if (!allowDecimals && !Number.isInteger(value)) return 'Whole number only';
     if (min !== undefined && value < min) return `Minimum is ${min}`;
     if (max !== undefined && value > max) return maxError ?? `Maximum is ${max}`;
     return '';

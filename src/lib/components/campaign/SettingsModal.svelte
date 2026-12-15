@@ -4,7 +4,7 @@
   import type { PhoneNumber, Settings } from '../../types';
   import { formatPrice } from '../../utils/format';
   import NumberField from '../ui/NumberField.svelte';
-  import { estimateCost, fitsSmsLimit, parseTexts, smsLimit } from '../../utils/settings';
+  import { cutToSmsLimit, estimateCost, fitsSmsLimit, parseTexts, smsLimit } from '../../utils/settings';
 
   interface Props {
     phones: PhoneNumber[];
@@ -29,6 +29,8 @@
 
   let canStart = $derived(
     texts.length > 0 &&
+      Number.isInteger(maxMessages) &&
+      Number.isInteger(maxRetries) &&
       maxMessages >= 1 &&
       maxMessages <= phones.length &&
       maxRetries >= 0 &&
@@ -44,8 +46,11 @@
       textsInput = textarea.value;
       return;
     }
-    const cursor = textarea.selectionStart - (textarea.value.length - textsInput.length);
-    textarea.value = textsInput;
+    const pasted = event instanceof InputEvent && event.inputType === 'insertFromPaste';
+    const newValue = pasted ? cutToSmsLimit(textarea.value) : textsInput;
+    const cursor = textarea.selectionStart - (textarea.value.length - newValue.length);
+    textsInput = newValue;
+    textarea.value = newValue;
     textarea.setSelectionRange(cursor, cursor);
   }
 

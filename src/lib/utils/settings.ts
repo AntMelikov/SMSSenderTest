@@ -21,3 +21,10 @@ export function smsLimit(text: string): number {
 export function fitsSmsLimit(input: string): boolean {
   return input.split('\n').every((line) => line.length <= smsLimit(line));
 }
+
+export function cutToSmsLimit(input: string): string {
+  return input
+    .split('\n')
+    .map((line) => line.slice(0, smsLimit(line)))
+    .join('\n');
+}
