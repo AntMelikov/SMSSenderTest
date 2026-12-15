@@ -5,4 +5,12 @@
   .field {
     @apply border-gray-300 rounded;
   }
+
+  .btn-primary {
+    @apply rounded-md bg-blue-600 px-4 py-2 font-medium text-white shadow-xs hover:bg-blue-700 disabled:opacity-50 disabled:hover:bg-blue-600;
+  }
+
+  .btn-secondary {
+    @apply rounded-md border border-gray-300 bg-white px-3 py-1.5 font-medium text-gray-700 shadow-xs hover:bg-gray-50 disabled:opacity-50 disabled:hover:bg-white;
+  }
 }

@@ -1,13 +1,23 @@
 <script lang="ts">
+  import type { SvelteSet } from 'svelte/reactivity';
   import type { PhoneNumber } from '../types';
   import { formatPrice } from '../utils/format';
 
-  let { phones }: { phones: PhoneNumber[] } = $props();
+  let { phones, selectedIds }: { phones: PhoneNumber[]; selectedIds: SvelteSet<number> } = $props();
+
+  function toggle(id: number) {
+    if (selectedIds.has(id)) {
+      selectedIds.delete(id);
+    } else {
+      selectedIds.add(id);
+    }
+  }
 </script>
 
 <table class="w-full text-sm">
   <thead>
     <tr class="border-b border-gray-200 text-left text-gray-500 *:px-3 *:py-2 *:font-medium">
+      <th></th>
       <th>Number</th>
       <th>Country</th>
       <th>Client</th>
@@ -17,7 +27,17 @@
   </thead>
   <tbody>
     {#each phones as phone (phone.id)}
-      <tr class="border-b border-gray-200 *:px-3 *:py-2">
+      <tr
+        onclick={() => toggle(phone.id)}
+        class="border-b border-gray-200 *:px-3 *:py-2"
+      >
+        <td>
+          <input
+            type="checkbox"
+            checked={selectedIds.has(phone.id)}
+            class="rounded border-gray-300 text-blue-600"
+          />
+        </td>
         <td>{phone.number}</td>
         <td>{phone.operator.country.name}</td>
         <td>{phone.client.name}</td>
