@@ -10,7 +10,7 @@
   let { selectedCount, canSelectAll, onSelectAll, onClear, onStart }: Props = $props();
 </script>
 
-<div class="mx-4 mb-4 flex items-center gap-2 text-sm">
+<div class="flex flex-wrap items-center gap-2 px-4 py-3 text-sm whitespace-nowrap">
   <button
     onclick={onSelectAll}
     disabled={!canSelectAll}

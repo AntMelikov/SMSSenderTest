@@ -14,8 +14,8 @@
   }
 </script>
 
-<table class="w-full text-sm">
-  <thead>
+<table class="w-full text-sm whitespace-nowrap">
+  <thead class="sticky top-0 bg-white">
     <tr class="border-b border-gray-200 text-left text-gray-500 *:px-3 *:py-2 *:font-medium">
       <th></th>
       <th>Number</th>
